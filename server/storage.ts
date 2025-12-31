@@ -1,38 +1,27 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { db } from "./db";
+import { exoplanets, type InsertExoplanet, type Exoplanet } from "@shared/schema";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  getExoplanets(): Promise<Exoplanet[]>;
+  getExoplanet(id: number): Promise<Exoplanet | undefined>;
+  createExoplanet(planet: InsertExoplanet): Promise<Exoplanet>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-
-  constructor() {
-    this.users = new Map();
+export class DatabaseStorage implements IStorage {
+  async getExoplanets(): Promise<Exoplanet[]> {
+    return await db.select().from(exoplanets);
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async getExoplanet(id: number): Promise<Exoplanet | undefined> {
+    const [planet] = await db.select().from(exoplanets).where(eq(exoplanets.id, id));
+    return planet;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async createExoplanet(planet: InsertExoplanet): Promise<Exoplanet> {
+    const [newPlanet] = await db.insert(exoplanets).values(planet).returning();
+    return newPlanet;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
