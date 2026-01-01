@@ -10,7 +10,7 @@ export function PlanetCard({ planet }: PlanetCardProps) {
   return (
     <Link href={`/planet/${planet.id}`}>
       <div className="group relative h-full bg-card/40 backdrop-blur-sm border border-white/10 rounded-xl overflow-hidden cursor-pointer hover:border-primary/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_0_30px_-5px_rgba(0,255,255,0.2)]">
-        {/* Top Image Area */}
+        {/* Top Image*/}
         <div className="relative h-48 w-full overflow-hidden bg-black/50">
           {planet.imageUrl ? (
             <img 
@@ -19,7 +19,7 @@ export function PlanetCard({ planet }: PlanetCardProps) {
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100"
             />
           ) : (
-             // Fallback visualization if no image
+             // Fallback visualization
             <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-900 via-purple-900 to-black">
               <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-cyan-400 to-blue-600 shadow-[0_0_40px_rgba(0,255,255,0.3)] group-hover:shadow-[0_0_60px_rgba(0,255,255,0.6)] transition-all duration-500" />
             </div>

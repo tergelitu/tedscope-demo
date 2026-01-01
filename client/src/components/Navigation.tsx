@@ -23,7 +23,7 @@ export function Navigation() {
               <Telescope className="w-6 h-6 text-primary" />
             </div>
             <span className="text-xl font-display font-bold text-white tracking-widest group-hover:neon-text transition-all">
-              EXO<span className="text-primary">SCOPE</span>
+              TED<span className="text-primary">SCOPE</span>
             </span>
           </Link>
 

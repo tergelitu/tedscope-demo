@@ -22,13 +22,12 @@ export default function Home() {
           </div>
           
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white mb-6 leading-tight tracking-tight">
-            THE EXOPLANET <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-cyan-300 to-secondary">ARCHIVE</span>
+            THE <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-cyan-300 to-secondary">EXOPLANET</span>
           </h1>
           
           <p className="max-w-2xl mx-auto text-muted-foreground text-lg md:text-xl font-light leading-relaxed">
-            Explore the strangest worlds in our galaxy. From super-Earths to hot Jupiters, 
-            witness the diversity of the cosmos through data and visualization.
+            Explore the strangest worlds in our galaxy
           </p>
         </div>
       </section>
@@ -69,7 +68,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="py-12 border-t border-white/5 bg-black/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center opacity-50 text-sm">
-          <p className="font-mono">EST. 2024 // EXOSCOPE INITIATIVE</p>
+          <p className="font-mono">EST. 2026 // TEDSCOPE INITIATIVE</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
              <span>DATA SOURCE: NASA EXOPLANET ARCHIVE</span>
           </div>
